@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnonPulse — Community Responses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #f4f3fe;
+      --card:    #ffffff;
+      --accent:  #756DF3;
+      --accent2: #9b96f7;
+      --text:    #1a1833;
+      --muted:   #7b78a8;
+      --border:  #dddaf9;
+      --radius:  12px;
+      --c-never:  #e2e8f0; --ct-never:  #475569;
+      --c-rarely: #dcfce7; --ct-rarely: #166534;
+      --c-few:    #fef9c3; --ct-few:    #854d0e;
+      --c-daily:  #ede9fe; --ct-daily:  #5b21b6;
+      --c-all:    #fce7f3; --ct-all:    #9d174d;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+    }
+
+    .header-row {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text); text-decoration: none;
+    }
+
+    .pulse-dot {
+      width: 9px; height: 9px; background: var(--accent);
+      border-radius: 50%; animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.4); opacity: 0.55; }
+    }
+
+    .count-pill {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 100px; padding: 4px 12px;
+      font-size: 0.75rem; font-weight: 600; color: var(--muted);
+    }
+
+    .count-pill b { color: var(--accent); }
+
+    /* Conference tabs */
+    .conf-tabs { display: flex; gap: 6px; margin-top: 11px; flex-wrap: wrap; }
+
+    .conf-tab {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 13px; border: 1.5px solid var(--border);
+      border-radius: 100px; font-size: 0.75rem; font-weight: 600;
+      font-family: 'Poppins', sans-serif; background: var(--card);
+      color: var(--muted); cursor: pointer; transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .conf-tab:hover  { border-color: var(--accent2); color: var(--accent); }
+    .conf-tab.active { border-color: var(--accent); background: #eeecfd; color: var(--accent); }
+
+    .tab-count {
+      background: var(--bg); border-radius: 100px;
+      padding: 1px 7px; font-size: 0.68rem; color: var(--muted);
+    }
+
+    .conf-tab.active .tab-count { background: #dddaf9; color: var(--accent); }
+
+    /* Frequency filter */
+    .filter-bar {
+      max-width: 680px; margin: 14px auto 0; padding: 0 16px;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border: 1.5px solid var(--border);
+      border-radius: 100px; font-size: 0.72rem; font-weight: 600;
+      font-family: 'Poppins', sans-serif; background: var(--card);
+      color: var(--muted); cursor: pointer; transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .filter-btn:hover  { border-color: var(--accent2); color: var(--accent); }
+    .filter-btn.active { border-color: var(--accent); background: #eeecfd; color: var(--accent); }
+
+    .list-wrap { max-width: 680px; margin: 14px auto 60px; padding: 0 16px; }
+
+    .empty-state { text-align: center; padding: 72px 16px; color: var(--muted); font-size: 0.9rem; }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+    .post {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 10px; overflow: hidden;
+      transition: box-shadow 0.15s;
+    }
+
+    .post:hover { box-shadow: 0 2px 12px rgba(117,109,243,0.10); }
+
+    .post-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 16px 0; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; user-select: none;
+    }
+
+    .post-num { font-size: 0.72rem; font-weight: 700; color: var(--muted); min-width: 26px; flex-shrink: 0; }
+
+    .freq-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 100px;
+      font-size: 0.68rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+
+    .freq-badge.never  { background: var(--c-never);  color: var(--ct-never); }
+    .freq-badge.rarely { background: var(--c-rarely); color: var(--ct-rarely); }
+    .freq-badge.few    { background: var(--c-few);    color: var(--ct-few); }
+    .freq-badge.daily  { background: var(--c-daily);  color: var(--ct-daily); }
+    .freq-badge.allday { background: var(--c-all);    color: var(--ct-all); }
+
+    .post-time { font-size: 0.7rem; color: var(--muted); margin-left: auto; flex-shrink: 0; }
+    .post-chevron { font-size: 0.75rem; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+    .post.open .post-chevron { transform: rotate(180deg); }
+
+    .post-preview {
+      padding: 8px 16px 13px 52px; font-size: 0.85rem;
+      color: var(--text); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; user-select: none;
+    }
+
+    .post.open .post-preview { display: none; }
+
+    .post-body {
+      display: none; padding: 0 16px 16px 52px;
+      border-top: 1px solid var(--border); margin-top: 6px;
+    }
+
+    .post.open .post-body { display: block; }
+
+    .answer-block { padding-top: 12px; }
+    .answer-block + .answer-block { padding-top: 10px; }
+
+    .answer-label {
+      font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px;
+    }
+
+    .answer-label.q1 { color: var(--accent); }
+    .answer-label.q2 { color: var(--accent2); }
+
+    .answer-text { font-size: 0.88rem; line-height: 1.65; color: var(--text); word-break: break-word; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <a class="logo" id="home-link" href="/">
+        <div class="pulse-dot"></div>
+        AnonPulse
+      </a>
+      <div class="count-pill"><b id="count">0</b> responses</div>
+    </div>
+    <div class="conf-tabs" id="conf-tabs"></div>
+  </header>
+
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Outstanding">⭐ Outstanding</button>
+    <button class="filter-btn" data-filter="Really good">🙌 Really good</button>
+    <button class="filter-btn" data-filter="Solid">👍 Solid</button>
+    <button class="filter-btn" data-filter="Interesting">🤔 Interesting</button>
+    <button class="filter-btn" data-filter="Could be better">🤷 Could be better</button>
+  </div>
+
+  <div class="list-wrap">
+    <div id="list">
+      <div class="empty-state" id="empty">
+        <div class="icon">💬</div><p>No responses yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFERENCES = [
+      { slug: 'sreday-nyc', name: 'SREday NYC', emoji: '🏙️' },
+      { slug: 'kubecon-na', name: 'KubeCon NA', emoji: '☸️'  },
+    ];
+
+    const FREQ_CLASS = {
+      'Outstanding':    'allday',
+      'Really good':    'daily',
+      'Solid':          'few',
+      'Interesting':    'rarely',
+      'Could be better':'never',
+    };
+
+    let allData    = [];
+    let confCounts = {};
+    let activeConf = new URLSearchParams(location.search).get('c') || CONFERENCES[0].slug;
+    let activeFreq = 'all';
+
+    function setUrl(slug) {
+      const u = new URL(location.href);
+      u.searchParams.set('c', slug);
+      history.replaceState(null, '', u);
+    }
+
+    function buildTabs() {
+      const el = document.getElementById('conf-tabs');
+      el.innerHTML = '';
+      CONFERENCES.forEach(conf => {
+        const btn = document.createElement('button');
+        btn.className = 'conf-tab' + (conf.slug === activeConf ? ' active' : '');
+        btn.innerHTML = `${conf.emoji} ${conf.name} <span class="tab-count">${confCounts[conf.slug] || 0}</span>`;
+        btn.addEventListener('click', () => {
+          activeConf = conf.slug;
+          setUrl(activeConf);
+          document.getElementById('home-link').href = `/?c=${activeConf}`;
+          allData = [];
+          buildTabs();
+          render();
+          load();
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function timeAgo(iso) {
+      const d = Math.floor((Date.now() - new Date(iso)) / 1000);
+      if (d < 60)    return `${d}s ago`;
+      if (d < 3600)  return `${Math.floor(d/60)}m ago`;
+      if (d < 86400) return `${Math.floor(d/3600)}h ago`;
+      return new Date(iso).toLocaleDateString([], { month: 'short', day: 'numeric' });
+    }
+
+    function escHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+               .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function buildPost(s, i) {
+      const cls = FREQ_CLASS[s.question1] || 'never';
+      const preview = s.question2.slice(0,120) + (s.question2.length > 120 ? '…' : '');
+      const el = document.createElement('div');
+      el.className = 'post'; el.dataset.id = s.id;
+      el.innerHTML = `
+        <div class="post-header">
+          <span class="post-num">#${i}</span>
+          <span class="freq-badge ${cls}">${escHtml(s.question1)}</span>
+          <span class="post-time">${timeAgo(s.created_at)}</span>
+          <span class="post-chevron">▾</span>
+        </div>
+        <div class="post-preview">${escHtml(preview)}</div>
+        <div class="post-body">
+          <div class="answer-block">
+            <div class="answer-label q1">Talk quality rating</div>
+            <div class="answer-text">${escHtml(s.question1)}</div>
+          </div>
+          <div class="answer-block">
+            <div class="answer-label q2">Highlight & takeaway</div>
+            <div class="answer-text">${escHtml(s.question2)}</div>
+          </div>
+        </div>`;
+      const toggle = () => el.classList.toggle('open');
+      el.querySelector('.post-header').addEventListener('click', toggle);
+      el.querySelector('.post-preview').addEventListener('click', toggle);
+      return el;
+    }
+
+    function render() {
+      const list = document.getElementById('list');
+      const filtered = activeFreq === 'all' ? allData : allData.filter(s => s.question1 === activeFreq);
+      document.getElementById('count').textContent = allData.length;
+      const openIds = new Set([...list.querySelectorAll('.post.open')].map(e => e.dataset.id));
+      list.querySelectorAll('.post').forEach(e => e.remove());
+      const emptyEl = document.getElementById('empty');
+      if (filtered.length === 0) {
+        if (!emptyEl) {
+          const e = document.createElement('div');
+          e.className = 'empty-state'; e.id = 'empty';
+          e.innerHTML = '<div class="icon">💬</div><p>No responses yet.</p>';
+          list.appendChild(e);
+        }
+        return;
+      }
+      if (emptyEl) emptyEl.remove();
+      filtered.forEach((s, i) => {
+        const el = buildPost(s, i + 1);
+        if (openIds.has(String(s.id))) el.classList.add('open');
+        list.appendChild(el);
+      });
+    }
+
+    async function load() {
+      try {
+        const [subRes, confRes] = await Promise.all([
+          fetch(`/api/submissions?conference=${encodeURIComponent(activeConf)}`),
+          fetch('/api/conferences'),
+        ]);
+        if (subRes.ok)  allData    = await subRes.json();
+        if (confRes.ok) confCounts = Object.fromEntries((await confRes.json()).map(c => [c.slug, c.count]));
+        buildTabs();
+        render();
+      } catch { /* silent */ }
+    }
+
+    document.getElementById('filter-bar').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFreq = btn.dataset.filter;
+      render();
+    });
+
+    document.getElementById('home-link').href = `/?c=${activeConf}`;
+    buildTabs();
+    load();
+    setInterval(load, 5000);
+  </script>
+</body>
+</html>

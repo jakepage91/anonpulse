@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: anonpulse-ingress
+  namespace: anonpulse
+  labels:
+    app.kubernetes.io/name: anonpulse
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  tls:
+    - hosts:
+        - anonpulse.212.2.241.134.sslip.io
+      secretName: anonpulse-tls
+  rules:
+    - host: anonpulse.212.2.241.134.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: anonpulse-service
+                port:
+                  number: 80

@@ -1,0 +1,32 @@
+-- Remove old conference data and seed fresh talk feedback for SREday NYC and KubeCon NA
+DELETE FROM submissions WHERE conference IN ('llmday-nyc', 'llmday-london', 'general');
+
+INSERT INTO submissions (question1, question2, conference, created_at) VALUES
+  -- SREday NYC
+  ('Outstanding',     'The SLO deep-dive finally made error budgets click for me. Walked away with a clear template I can use with my team next week.',                                                    'sreday-nyc', NOW() - INTERVAL '3 days 5 hours'),
+  ('Really good',     'Incident retrospectives talk was the highlight. The blameless culture framing was something we have been struggling to communicate upwards — this gave me the language for it.',  'sreday-nyc', NOW() - INTERVAL '3 days 4 hours 30 minutes'),
+  ('Outstanding',     'Chaos engineering session was incredibly practical. No hand-waving — just a real gameday framework I can steal directly.',                                                         'sreday-nyc', NOW() - INTERVAL '3 days 3 hours 50 minutes'),
+  ('Really good',     'The platform engineering talk struck the right balance between aspiration and reality. Loved that the speaker was honest about what did not work.',                               'sreday-nyc', NOW() - INTERVAL '3 days 3 hours 10 minutes'),
+  ('Solid',           'Oncall culture session was long overdue at a conference like this. The data on alert fatigue was sobering and the fixes were actionable.',                                        'sreday-nyc', NOW() - INTERVAL '3 days 2 hours 30 minutes'),
+  ('Outstanding',     'Observability-driven development talk changed how I think about instrumentation. Treating traces as a first-class design input, not an afterthought, is a shift I needed.',      'sreday-nyc', NOW() - INTERVAL '3 days 1 hour 45 minutes'),
+  ('Really good',     'Self-healing systems session was the most technically dense of the day and I was there for all of it. The reconciliation loop patterns were excellent.',                         'sreday-nyc', NOW() - INTERVAL '3 days 55 minutes'),
+  ('Solid',           'Toil reduction talk resonated hard. The decision matrix for what qualifies as toil versus useful manual work was immediately usable.',                                            'sreday-nyc', NOW() - INTERVAL '2 days 22 hours'),
+  ('Outstanding',     'Error budgets as a cultural tool — this framing finally gives me a way to have the reliability conversation with product without it becoming adversarial.',                       'sreday-nyc', NOW() - INTERVAL '2 days 20 hours 15 minutes'),
+  ('Really good',     'Runbook quality talk was underrated. The checklist for what makes a runbook actually useful during an incident was practical gold.',                                              'sreday-nyc', NOW() - INTERVAL '2 days 18 hours'),
+  ('Solid',           'Loved the panel on sustainable on-call rotations. Four speakers with very different org sizes made it genuinely balanced.',                                                       'sreday-nyc', NOW() - INTERVAL '2 days 15 hours 30 minutes'),
+  ('Outstanding',     'The SLO talk in the morning set the tone perfectly. Would love a follow-up session on multi-team SLO negotiation — the Q&A on that topic alone could have been a full session.', 'sreday-nyc', NOW() - INTERVAL '2 days 12 hours'),
+
+  -- KubeCon NA
+  ('Outstanding',     'Gateway API session finally gave me confidence to migrate off Ingress. The live migration demo with rollback was exactly what I needed to see.',                                  'kubecon-na', NOW() - INTERVAL '2 days 9 hours'),
+  ('Really good',     'eBPF in production talk was the best of the conference for me. Real war stories, real failure modes, and honest about the operational complexity.',                              'kubecon-na', NOW() - INTERVAL '2 days 7 hours 20 minutes'),
+  ('Outstanding',     'The LLM workloads on Kubernetes session covered GPU scheduling and node affinity in a way no blog post has managed to explain clearly. Finally.',                                'kubecon-na', NOW() - INTERVAL '2 days 5 hours 45 minutes'),
+  ('Solid',           'Supply chain security talk was thorough without being preachy. The SLSA levels breakdown and the practical steps to reach each one were exactly the right framing.',            'kubecon-na', NOW() - INTERVAL '2 days 3 hours 30 minutes'),
+  ('Really good',     'Multi-cluster management session gave me hope that this problem is solvable. The comparison of fleet, Cluster API, and ArgoCD multi-cluster was the clearest I have seen.',     'kubecon-na', NOW() - INTERVAL '2 days 1 hour'),
+  ('Outstanding',     'Cluster API talk was a revelation. Managing cluster lifecycle with the same reconciliation loop as everything else in Kubernetes just clicks.',                                   'kubecon-na', NOW() - INTERVAL '1 day 22 hours 15 minutes'),
+  ('Solid',           'Cost optimisation session was surprisingly deep. The Karpenter bin-packing walkthrough and the spot instance fallback patterns saved us real money last quarter.',               'kubecon-na', NOW() - INTERVAL '1 day 19 hours'),
+  ('Really good',     'WASM on Kubernetes talk was refreshingly honest about maturity level. The benchmarks against containers were interesting and the use cases were real, not theoretical.',        'kubecon-na', NOW() - INTERVAL '1 day 16 hours 30 minutes'),
+  ('Outstanding',     'Zero-trust networking with Cilium was the deepest technical session of the whole conference. The live policy demo was flawless and the mTLS transparency story is compelling.', 'kubecon-na', NOW() - INTERVAL '1 day 13 hours'),
+  ('Really good',     'GitOps at scale talk tackled the drift detection problem head-on. The config drift dashboard they showed would save my team hours of debugging every week.',                    'kubecon-na', NOW() - INTERVAL '1 day 10 hours'),
+  ('Solid',           'The platform engineering keynote set a high bar. Loved the framing of the platform as a product with real customers — internal teams — who can churn.',                         'kubecon-na', NOW() - INTERVAL '1 day 7 hours 20 minutes'),
+  ('Outstanding',     'Security posture management talk landed at the right moment. The shift from bolt-on admission webhooks to native PSA enforcement was clearly explained with real migration paths.', 'kubecon-na', NOW() - INTERVAL '1 day 4 hours')
+ON CONFLICT DO NOTHING;
