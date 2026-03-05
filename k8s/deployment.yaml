@@ -21,7 +21,7 @@ spec:
         runAsGroup: 1000
       containers:
         - name: anonpulse
-          image: ghcr.io/jakepage91/anonpulse:v0.3.0
+          image: ghcr.io/jakepage91/anonpulse:v0.4.0
           imagePullPolicy: Always
           ports:
             - name: http

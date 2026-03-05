@@ -20,15 +20,15 @@ app.use('/', submitRouter);
 app.use('/', feedRouter);
 
 // TODO: remove before prod
-app.get('/debug', (req, res) => {
-  const SENSITIVE = /secret|password|token|key|dsn|url|auth|credential/i;
-  const safe = Object.fromEntries(
-    Object.entries(process.env).map(([k, v]) =>
-      [k, SENSITIVE.test(k) ? '[REDACTED]' : v]
-    )
-  );
-  res.json({ env: safe });
-});
+//app.get('/debug', (req, res) => {
+//  const SENSITIVE = /secret|password|token|key|dsn|url|auth|credential/i;
+//  const safe = Object.fromEntries(
+//    Object.entries(process.env).map(([k, v]) =>
+//      [k, SENSITIVE.test(k) ? '[REDACTED]' : v]
+//    )
+//  );
+//  res.json({ env: safe });
+//});
 
 app.get('/health', async (req, res) => {
   try {

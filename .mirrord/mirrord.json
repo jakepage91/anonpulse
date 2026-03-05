@@ -1,6 +1,6 @@
 {
   "target": {
-    "path": "pod/anonpulse-6c4d5bfb6f-k4h6x",
+    "path": "deployment/anonpulse",
     "namespace": "anonpulse"
   },
   "feature": {

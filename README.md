@@ -47,7 +47,7 @@ migrations/
 k8s/
   namespace.yaml
   configmap.yaml
-  deployment.yaml                 — app (v0.3.0)
+  deployment.yaml                 — app (v0.4.0)
   service.yaml
   ingress.yaml                    — Traefik + cert-manager TLS
   clusterissuer.yaml
@@ -199,7 +199,7 @@ Pass `?c=<slug>` to pre-select a conference. Without it, the form shows a picker
 ## Image
 
 ```
-ghcr.io/jakepage91/anonpulse:v0.3.0
+ghcr.io/jakepage91/anonpulse:v0.4.0
 ```
 
 Built for `linux/amd64`. To build and push a new version:
