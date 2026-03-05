@@ -15,7 +15,7 @@ router.get('/forum', (req, res) => {
 
 router.get('/api/submissions', async (req, res) => {
   try {
-    const { conference } = req.query;
+    const { conference } = req.body;
     let query = 'SELECT id, question1, question2, conference, created_at FROM submissions';
     const params = [];
 
@@ -36,7 +36,7 @@ router.get('/api/submissions', async (req, res) => {
 router.get('/api/conferences', async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT conference AS slug, COUNT(*)::int AS count
+      SELECT conference, COUNT(*)::int AS count
       FROM submissions
       GROUP BY conference
     `);
