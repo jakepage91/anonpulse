@@ -36,7 +36,7 @@ router.get('/api/submissions', async (req, res) => {
 router.get('/api/conferences', async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT conference, COUNT(*)::int AS count
+      SELECT conference AS slug, COUNT(*)::int AS count
       FROM submissions
       GROUP BY conference
     `);
